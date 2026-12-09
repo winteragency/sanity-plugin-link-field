@@ -1,11 +1,10 @@
 import {Box, Flex, Stack, Text} from '@sanity/ui'
 import {memo, type ReactNode, useCallback, useEffect, useMemo} from 'react'
+import {PatchEvent, type StringInputProps} from 'sanity'
 import {
   FormFieldValidationStatus,
   ObjectInputMember,
-  PatchEvent,
-  type StringInputProps,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {getAvailableLinkTypeValues} from '../helpers/availableLinkTypes'
 import {resolveLinkInputMembers} from '../helpers/linkInputMembers'
