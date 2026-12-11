@@ -590,9 +590,9 @@ Additional contributions were made by:
 
 ## 🧪 Develop & test
 
-This plugin supports Sanity Studio v6 (6.28 and later) and v7.
+This plugin supports Sanity Studio v6 (6.28 and later) on Node.js `>=22.12`, and v7 on Node.js `>=22.21`.
 
-**Requirements:** Node.js `>=22.12` (see [`.nvmrc`](.nvmrc) for the recommended LTS version) and npm `>=11.17`.
+**Requirements:** Node.js `>=22.12` for v6 or `>=22.21` for v7 (see [`.nvmrc`](.nvmrc) for the recommended LTS version) and npm `>=11.17`.
 
 This plugin uses [@sanity/plugin-kit](https://github.com/sanity-io/plugin-kit)
 with default configuration for build & watch scripts.
