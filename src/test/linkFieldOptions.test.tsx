@@ -1,11 +1,12 @@
 import {screen} from '@testing-library/react'
+import {definePlugin, type ReferenceSchemaType} from 'sanity'
 import {describe, expect, it} from 'vitest'
 
 import {linkField} from '../linkField'
 import type {LinkFieldOptions} from '../types'
 
 import {renderDocumentForm} from './formHarness'
-import {demoWithLinkOptions, page} from './schemaFixtures'
+import {article, demoWithLinkOptions, page} from './schemaFixtures'
 
 /**
  * Which fields a given set of options resolves to is covered by the unit tests
@@ -17,7 +18,7 @@ async function renderLinkField(fieldOptions?: LinkFieldOptions) {
     config: {
       name: 'test',
       plugins: [linkField()],
-      schema: {types: [page, demoWithLinkOptions(fieldOptions)]},
+      schema: {types: [page, article, demoWithLinkOptions(fieldOptions)]},
     },
     documentType: 'demo',
     documentValue: {link: {_type: 'link', type: 'internal'}},
@@ -53,5 +54,35 @@ describe('link field options', () => {
 
     expect(screen.getByRole('button', {name: /Select link type/})).toBeInTheDocument()
     expect(screen.getByTestId('reference-input')).toBeInTheDocument()
+  })
+
+  it('gives the reference input compiled types for field-level linkable schema types', async () => {
+    const referenceTypes: unknown[] = []
+    const captureReferenceType = definePlugin({
+      name: 'capture-reference-type',
+      form: {
+        components: {
+          input: (props) => {
+            if (props.path.at(-1) === 'internalLink') referenceTypes.push(props.schemaType)
+            return props.renderDefault(props)
+          },
+        },
+      },
+    })
+
+    await renderDocumentForm({
+      config: {
+        name: 'test',
+        plugins: [linkField(), captureReferenceType()],
+        schema: {types: [page, article, demoWithLinkOptions({linkableSchemaTypes: ['article']})]},
+      },
+      documentType: 'demo',
+      documentValue: {link: {_type: 'link', type: 'internal'}},
+    })
+    await screen.findByTestId('reference-input', {}, {timeout: 10000})
+
+    const referenceType = referenceTypes.at(-1) as ReferenceSchemaType
+    // Sanity matches search results to these by `name`.
+    expect(referenceType.to.map((type) => type.name)).toEqual(['article'])
   })
 })

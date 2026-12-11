@@ -5,6 +5,7 @@ import {
   ObjectInputMember,
   PatchEvent,
   type StringInputProps,
+  useSchema,
 } from 'sanity'
 
 import {getAvailableLinkTypeValues} from '../helpers/availableLinkTypes'
@@ -13,6 +14,7 @@ import {
   filterOptionalLinkFieldMembers,
   resolveOptionalLinkFieldVisibility,
 } from '../helpers/optionalLinkFields'
+import {resolveReferenceTargets} from '../helpers/referenceTargets'
 import {createLinkTypeChangePatches} from '../helpers/typeChangePatches'
 import {isCustomLink} from '../helpers/typeGuards'
 import type {LinkInputProps} from '../types'
@@ -64,6 +66,7 @@ export const LinkInput = memo(function LinkInput(props: LinkInputProps) {
     [onChange],
   )
 
+  const schema = useSchema()
   const currentType = props.value?.type
   const enabledBuiltInLinkTypes = options?.enabledBuiltInLinkTypes ?? props.enabledBuiltInLinkTypes
   const linkableSchemaTypes = options?.linkableSchemaTypes ?? props.linkableSchemaTypes
@@ -173,7 +176,7 @@ export const LinkInput = memo(function LinkInput(props: LinkInputProps) {
 
     if (selectedFieldName === 'internalLink') {
       if (hasFieldLevelLinkableSchemaTypes) {
-        schemaType.to = linkableSchemaTypes.map((type) => ({type}))
+        schemaType.to = resolveReferenceTargets(schema, linkableSchemaTypes)
       }
 
       if (hasFieldLevelWeakReferences) {
@@ -204,6 +207,7 @@ export const LinkInput = memo(function LinkInput(props: LinkInputProps) {
     linkableSchemaTypes,
     referenceFilterOptions,
     renderCustomLinkInput,
+    schema,
     selectedFieldName,
     weakReferences,
   ])
