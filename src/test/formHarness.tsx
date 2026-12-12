@@ -29,7 +29,7 @@ import {
   WorkspaceProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
-// Sanity 6 needs the workspace provided as a source as well. Sanity 7 removed `SourceProvider`.
+// Sanity 6 needs the workspace provided as a source as well. Sanity 7 has no `SourceProvider`, so this is undefined there.
 const LegacySourceProvider = (sanityExports as Record<string, unknown>).SourceProvider as
   ComponentType<{source: Workspace; children: ReactNode}> | undefined
 
