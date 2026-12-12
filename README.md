@@ -637,7 +637,7 @@ cp .env.example .env.local # set SANITY_STUDIO_PROJECT_ID to your own project
 npm run dev
 ```
 
-Run the integration checks (schema validate, schema extract, typegen, and schema assertions):
+Run the integration checks (schema validate, schema extract, typegen, a production Studio build, and schema assertions):
 
 ```sh
 npm run test:example
