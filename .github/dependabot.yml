@@ -11,6 +11,14 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # Version ranges rather than update-types, so security updates skip them too.
+    # Their next majors need TypeScript 6+ and, for plugin-kit 8+, oxlint and
+    # oxfmt, so they have to be upgraded together by hand.
+    ignore:
+      - dependency-name: '@sanity/pkg-utils'
+        versions: ['>=11']
+      - dependency-name: '@sanity/plugin-kit'
+        versions: ['>=7']
     commit-message:
       prefix: chore
       include: scope
