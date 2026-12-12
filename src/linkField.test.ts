@@ -1,4 +1,4 @@
-import {ComposeIcon} from '@sanity/icons'
+import {ComposeIcon} from '@sanity/icons/Compose'
 import {describe, expect, it} from 'vitest'
 
 import {linkField} from './linkField'
