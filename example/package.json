@@ -4,10 +4,11 @@
   "type": "module",
   "scripts": {
     "dev": "sanity dev",
+    "build": "sanity build",
     "validate": "sanity schema validate",
     "extract": "sanity schema extract --force",
     "typegen": "sanity typegen generate",
-    "test": "npm run validate && npm run extract && npm run typegen && vitest run"
+    "test": "npm run validate && npm run extract && npm run typegen && npm run build && vitest run"
   },
   "dependencies": {
     "@sanity/icons": "^3",
