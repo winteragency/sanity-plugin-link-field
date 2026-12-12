@@ -13,6 +13,7 @@ import {
   filterOptionalLinkFieldMembers,
   resolveOptionalLinkFieldVisibility,
 } from '../helpers/optionalLinkFields'
+import {createPastedLinkPatches, getPastedHref} from '../helpers/pastedLink'
 import {createLinkTypeChangePatches} from '../helpers/typeChangePatches'
 import {isCustomLink} from '../helpers/typeGuards'
 import type {LinkInputProps} from '../types'
@@ -85,6 +86,15 @@ export const LinkInput = memo(function LinkInput(props: LinkInputProps) {
     if (!nextType) return
     handleLinkTypeChange(nextType)
   }, [availableTypeValues, currentType, handleLinkTypeChange, linkField, typeField])
+
+  // Links pasted as HTML arrive as `{href}` with no type, so the URL would show up empty.
+  const pastedHref = getPastedHref(props.value)
+  const readOnly = props.readOnly
+  useEffect(() => {
+    if (!pastedHref || readOnly) return
+    const patches = createPastedLinkPatches(pastedHref, availableTypeValues)
+    if (patches) onChange(PatchEvent.from(patches))
+  }, [availableTypeValues, onChange, pastedHref, readOnly])
 
   const linkFieldValidation = linkField?.field.validation ?? []
   const linkFieldDescription = linkField?.field.schemaType.description
