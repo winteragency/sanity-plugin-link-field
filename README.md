@@ -545,6 +545,13 @@ Additional contributions were made by:
 	<tbody>
 		<tr>
             <td align="center">
+                <a href="https://github.com/rlunden">
+                    <img src="https://avatars.githubusercontent.com/u/7823044?v=4" width="70;" alt="rlunden"/>
+                    <br />
+                    <sub><b>Rickard Lundén</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/RJWadley">
                     <img src="https://avatars.githubusercontent.com/u/25678876?v=4" width="70;" alt="RJWadley"/>
                     <br />
@@ -566,10 +573,10 @@ Additional contributions were made by:
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/rlunden">
-                    <img src="https://avatars.githubusercontent.com/u/7823044?v=4" width="70;" alt="rlunden"/>
+                <a href="https://github.com/eastagile-tracker">
+                    <img src="https://avatars.githubusercontent.com/u/361865763?v=4" width="70;" alt="eastagile-tracker"/>
                     <br />
-                    <sub><b>Rickard Lundén</b></sub>
+                    <sub><b>East Agile Tracker</b></sub>
                 </a>
             </td>
             <td align="center">
