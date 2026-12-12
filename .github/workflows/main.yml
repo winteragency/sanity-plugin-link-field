@@ -47,13 +47,12 @@ jobs:
     name: Lint & Build
     steps:
       - uses: actions/checkout@v7
-      - run: corepack enable
       - uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
           registry-url: https://registry.npmjs.org
-      - run: corepack prepare npm@11.17.0 --activate
+      - run: npm install --global npm@11.17.0
       - run: npm clean-install
         # Linting can be skipped
       - run: npm run lint --if-present
@@ -119,12 +118,11 @@ jobs:
           # Need to fetch entire commit history to
           # analyze every commit since last release
           fetch-depth: 0
-      - run: corepack enable
       - uses: actions/setup-node@v7.2.0
         with:
           cache: npm
           node-version-file: .nvmrc
-      - run: corepack prepare npm@11.17.0 --activate
+      - run: npm install --global npm@11.17.0
       - run: npm clean-install
       - run: npm audit signatures
         # Branches that will release new versions are defined in .releaserc.json
