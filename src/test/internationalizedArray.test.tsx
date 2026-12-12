@@ -1,4 +1,4 @@
-import {screen, within} from '@testing-library/react'
+import {screen, waitFor, within} from '@testing-library/react'
 import {defineField, defineType, type FieldDefinition} from 'sanity'
 import {internationalizedArray} from 'sanity-plugin-internationalized-array'
 import {describe, expect, it} from 'vitest'
@@ -78,7 +78,10 @@ describe('link field inside an internationalized array', () => {
 
     // The plugin input renders the type selector next to the link input and
     // strips the per-subfield titles the default object input would show.
-    expect(screen.getAllByRole('button', {name: /Select link type/})).toHaveLength(2)
+    // Each language's input loads lazily, so the second one can mount after the first.
+    await waitFor(() =>
+      expect(screen.getAllByRole('button', {name: /Select link type/})).toHaveLength(2),
+    )
     expect(screen.getByTestId('reference-input')).toBeInTheDocument()
     expect(screen.queryByText('Internal Link')).not.toBeInTheDocument()
     expect(screen.queryByText('Text')).not.toBeInTheDocument()
