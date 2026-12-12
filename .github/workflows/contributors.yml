@@ -26,7 +26,7 @@ jobs:
         id: pending
         if: github.event_name == 'schedule'
         run: |
-          count=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName \
+          count=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json headRefName \
             --jq '[.[] | select(.headRefName | startswith("contributors-readme-action-"))] | length')
           echo "open=$count" >> "$GITHUB_OUTPUT"
         env:
@@ -43,7 +43,7 @@ jobs:
       - name: Close outdated contributor PRs
         if: steps.contributors.outputs.pr_id != ''
         run: |
-          gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number,headRefName \
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number,headRefName \
             --jq ".[] | select(.headRefName | startswith(\"contributors-readme-action-\")) | select(.number != $NEW_PR) | .number" |
             xargs -r -I{} gh pr close {} --repo "$GITHUB_REPOSITORY" --delete-branch \
               --comment "Superseded by #$NEW_PR."
