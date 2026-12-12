@@ -9,13 +9,29 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: contributors
+  cancel-in-progress: true
+
 jobs:
   contributors:
     runs-on: ubuntu-latest
     steps:
-      - uses: akhilmhdh/contributors-readme-action@v2.3.11
+      - id: contributors
+        uses: akhilmhdh/contributors-readme-action@v2.3.11
         with:
           image_size: '70'
           pr_title_on_protected: 'docs(readme): update contributor list'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The action opens a new PR on a randomly named branch every time, so close the ones it replaces.
+      - name: Close outdated contributor PRs
+        if: steps.contributors.outputs.pr_id != ''
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"contributors-readme-action-\")) | select(.number != $NEW_PR) | .number" |
+            xargs -r -I{} gh pr close {} --repo "$GITHUB_REPOSITORY" --delete-branch \
+              --comment "Superseded by #$NEW_PR."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_PR: ${{ steps.contributors.outputs.pr_id }}
