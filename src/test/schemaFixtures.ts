@@ -12,6 +12,13 @@ export const page = defineType({
   ],
 })
 
+export const article = defineType({
+  name: 'article',
+  title: 'Article',
+  type: 'document',
+  fields: [defineField({name: 'title', type: 'string'})],
+})
+
 /** A document with a single link field, using the given field-level options. */
 export const demoWithLinkOptions = (options: LinkFieldOptions = {}) =>
   defineType({
