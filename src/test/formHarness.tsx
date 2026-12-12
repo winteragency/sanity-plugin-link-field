@@ -2,7 +2,7 @@ import {createClient, type SanityClient} from '@sanity/client'
 import {LayerProvider, PortalProvider, ThemeProvider} from '@sanity/ui'
 import {ToastProvider} from '@sanity/ui/toast'
 import {render, type RenderResult} from '@testing-library/react'
-import {type ReactNode, useCallback, useMemo, useState} from 'react'
+import {type ComponentType, type ReactNode, useCallback, useMemo, useState} from 'react'
 import {of} from 'rxjs'
 import {DocumentPaneContext} from 'sanity/_singletons'
 import {
@@ -15,6 +15,7 @@ import {
   type Workspace,
   type SingleWorkspace,
 } from 'sanity'
+import * as sanityExports from 'sanity'
 import {PerspectiveProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
   ChangeIndicatorsTracker,
@@ -27,6 +28,10 @@ import {
   useFormState,
   WorkspaceProvider,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+
+// Sanity 6 needs the workspace provided as a source as well. Sanity 7 removed `SourceProvider`.
+const LegacySourceProvider = (sanityExports as Record<string, unknown>).SourceProvider as
+  ComponentType<{source: Workspace; children: ReactNode}> | undefined
 
 /**
  * Test-only helpers that render a document form using the real Sanity Studio
@@ -69,24 +74,29 @@ export async function createTestWorkspace(config: Partial<SingleWorkspace>): Pro
 }
 
 function TestProvider({workspace, children}: {workspace: Workspace; children: ReactNode}) {
+  const studio = (
+    <LocaleProvider>
+      <ResourceCacheProvider>
+        <PerspectiveProvider selectedPerspectiveName={undefined} excludedPerspectives={EMPTY_ARRAY}>
+          <CopyPasteProvider>
+            <ChangeIndicatorsTracker>{children}</ChangeIndicatorsTracker>
+          </CopyPasteProvider>
+        </PerspectiveProvider>
+      </ResourceCacheProvider>
+    </LocaleProvider>
+  )
+
   return (
     <ThemeProvider theme={defaultTheme}>
       <ToastProvider>
         <LayerProvider>
           <PortalProvider>
             <WorkspaceProvider workspace={workspace}>
-              <LocaleProvider>
-                <ResourceCacheProvider>
-                  <PerspectiveProvider
-                    selectedPerspectiveName={undefined}
-                    excludedPerspectives={EMPTY_ARRAY}
-                  >
-                    <CopyPasteProvider>
-                      <ChangeIndicatorsTracker>{children}</ChangeIndicatorsTracker>
-                    </CopyPasteProvider>
-                  </PerspectiveProvider>
-                </ResourceCacheProvider>
-              </LocaleProvider>
+              {LegacySourceProvider ? (
+                <LegacySourceProvider source={workspace}>{studio}</LegacySourceProvider>
+              ) : (
+                studio
+              )}
             </WorkspaceProvider>
           </PortalProvider>
         </LayerProvider>
