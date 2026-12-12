@@ -10,7 +10,7 @@
     "test": "npm run validate && npm run extract && npm run typegen && vitest run"
   },
   "dependencies": {
-    "@sanity/icons": "^3",
+    "@sanity/icons": "^5",
     "@sanity/ui": "^4",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
