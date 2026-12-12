@@ -3,19 +3,50 @@ name: Contributors
 on:
   push:
     branches: [main]
+  # GitHub's contributors API lags behind merges, so the run on push can miss a new contributor.
+  schedule:
+    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: contributors
+  cancel-in-progress: true
+
 jobs:
   contributors:
     runs-on: ubuntu-latest
     steps:
-      - uses: akhilmhdh/contributors-readme-action@v2.3.11
+      # The action cannot update an open PR, only replace it. On a schedule, leave a pending one alone:
+      # merging it pushes to main, and that run picks up anyone it missed.
+      - name: Check for an open contributor PR
+        id: pending
+        if: github.event_name == 'schedule'
+        run: |
+          count=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json headRefName \
+            --jq '[.[] | select(.headRefName | startswith("contributors-readme-action-"))] | length')
+          echo "open=$count" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - id: contributors
+        if: steps.pending.outputs.open == '0' || github.event_name != 'schedule'
+        uses: akhilmhdh/contributors-readme-action@v2.3.11
         with:
           image_size: '70'
           pr_title_on_protected: 'docs(readme): update contributor list'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The action opens a new PR on a randomly named branch every time, so close the ones it replaces.
+      - name: Close outdated contributor PRs
+        if: steps.contributors.outputs.pr_id != ''
+        run: |
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"contributors-readme-action-\")) | select(.number != $NEW_PR) | .number" |
+            xargs -r -I{} gh pr close {} --repo "$GITHUB_REPOSITORY" --delete-branch \
+              --comment "Superseded by #$NEW_PR."
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_PR: ${{ steps.contributors.outputs.pr_id }}

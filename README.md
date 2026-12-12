@@ -540,7 +540,7 @@ Further development and improvements were contributed by [@frodeste](https://git
 
 Additional contributions were made by:
 
-<!-- readme: contributors,marcusforsberg/-,frodeste/-,semantic-release-bot/- -start -->
+<!-- readme: contributors,marcusforsberg/-,frodeste/-,semantic-release-bot/-,eastagile-tracker/- -start -->
 <table>
 	<tbody>
 		<tr>
@@ -582,7 +582,7 @@ Additional contributions were made by:
 		</tr>
 	<tbody>
 </table>
-<!-- readme: contributors,marcusforsberg/-,frodeste/-,semantic-release-bot/- -end -->
+<!-- readme: contributors,marcusforsberg/-,frodeste/-,semantic-release-bot/-,eastagile-tracker/- -end -->
 
 ## 🔏 License
 
