@@ -573,10 +573,26 @@ Additional contributions were made by:
                 </a>
             </td>
             <td align="center">
+                <a href="https://github.com/EricWVGG">
+                    <img src="https://avatars.githubusercontent.com/u/617762?v=4" width="70;" alt="EricWVGG"/>
+                    <br />
+                    <sub><b>Eric Jacobsen</b></sub>
+                </a>
+            </td>
+            <td align="center">
                 <a href="https://github.com/largis21">
                     <img src="https://avatars.githubusercontent.com/u/65016384?v=4" width="70;" alt="largis21"/>
                     <br />
                     <sub><b>Lars-Ivar Giskegjerde</b></sub>
+                </a>
+            </td>
+		</tr>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/tristantbg">
+                    <img src="https://avatars.githubusercontent.com/u/4832038?v=4" width="70;" alt="tristantbg"/>
+                    <br />
+                    <sub><b>tristantbg</b></sub>
                 </a>
             </td>
 		</tr>
