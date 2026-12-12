@@ -5,6 +5,23 @@
 All notable changes to this project will be documented in this file. See
 [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.0](https://github.com/winteragency/sanity-plugin-link-field/compare/v2.1.0...v3.0.0) (2026-12-12)
+
+### ⚠ BREAKING CHANGES
+
+* the `sanity` peer range is now `^6.28.0 || ^7`. Sanity 6.28.0 is the
+  first release whose lazy entry exports both components. Studios on v5, or on v6 before
+  6.28, need to stay on 2.x or upgrade Sanity.
+
+### Features
+
+* support Sanity Studio v7 ([#59](https://github.com/winteragency/sanity-plugin-link-field/issues/59)) ([54a8851](https://github.com/winteragency/sanity-plugin-link-field/commit/54a8851e986c84ac50a840e3ba1d65ba8aa168c0))
+
+### Bug Fixes
+
+* keep the URL of links pasted into Portable Text ([#58](https://github.com/winteragency/sanity-plugin-link-field/issues/58)) ([c0c7e4b](https://github.com/winteragency/sanity-plugin-link-field/commit/c0c7e4b9256b592d2f033a1c176764883776217f))
+* use compiled schema types for field-level linkableSchemaTypes ([#60](https://github.com/winteragency/sanity-plugin-link-field/issues/60)) ([219f040](https://github.com/winteragency/sanity-plugin-link-field/commit/219f040027d3c0ac96383eb3200648cfedcd3a92))
+
 ## [2.1.0](https://github.com/winteragency/sanity-plugin-link-field/compare/v2.0.0...v2.1.0) (2026-09-15)
 
 ### Features
