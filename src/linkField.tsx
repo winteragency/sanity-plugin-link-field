@@ -1,3 +1,4 @@
+import {lazy, Suspense} from 'react'
 import {
   defineField,
   definePlugin,
@@ -7,7 +8,6 @@ import {
 } from 'sanity'
 
 import {CustomLinkInput} from './components/CustomLinkInput'
-import {LinkInput} from './components/LinkInput'
 import {LinkTypeInput} from './components/LinkTypeInput'
 import {getIconForLinkType} from './helpers/defaultLinkTypes'
 import {getCustomDisplayText} from './helpers/getLinkText'
@@ -21,6 +21,11 @@ import type {
   LinkSchemaType,
   LinkValue,
 } from './types'
+
+// Loaded lazily: it imports from Sanity's lazy entry, which must stay out of the Studio's first load.
+const LinkInput = lazy(() =>
+  import('./components/LinkInput').then((module) => ({default: module.LinkInput})),
+)
 
 const DEFAULT_LINK_TYPE_NAME = 'link'
 
@@ -485,15 +490,17 @@ export const linkField = definePlugin<LinkFieldPluginOptions | void>((opts) => {
     ],
     components: {
       input: (props: ObjectInputProps) => (
-        <LinkInput
-          customLinkTypes={customLinkTypes}
-          enabledBuiltInLinkTypes={enabledBuiltInLinkTypes}
-          linkableSchemaTypes={linkableSchemaTypes}
-          weakReferences={weakReferences}
-          referenceFilterOptions={referenceFilterOptions}
-          pluginOptions={{enableLinkParameters, enableAnchorLinks, enableNewTab}}
-          {...(props as ObjectInputProps<LinkValue, LinkSchemaType>)}
-        />
+        <Suspense fallback={null}>
+          <LinkInput
+            customLinkTypes={customLinkTypes}
+            enabledBuiltInLinkTypes={enabledBuiltInLinkTypes}
+            linkableSchemaTypes={linkableSchemaTypes}
+            weakReferences={weakReferences}
+            referenceFilterOptions={referenceFilterOptions}
+            pluginOptions={{enableLinkParameters, enableAnchorLinks, enableNewTab}}
+            {...(props as ObjectInputProps<LinkValue, LinkSchemaType>)}
+          />
+        </Suspense>
       ),
     },
   })
