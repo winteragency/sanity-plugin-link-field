@@ -1,10 +1,12 @@
 name: 'Lint PR'
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
+      - reopened
+      - synchronize
 
 permissions:
   pull-requests: write
@@ -21,7 +23,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: marocchino/sticky-pull-request-comment@v2
-        if: always() && (steps.lint_pr_title.outputs.error_message != null)
+        if: always() && github.event.pull_request.head.repo.full_name == github.repository && steps.lint_pr_title.outputs.error_message != null
         with:
           header: pr-title-lint-error
           message: |
@@ -35,7 +37,7 @@ jobs:
             ${{ steps.lint_pr_title.outputs.error_message }}
             ```
 
-      - if: ${{ steps.lint_pr_title.outputs.error_message == null }}
+      - if: github.event.pull_request.head.repo.full_name == github.repository && steps.lint_pr_title.outputs.error_message == null
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: pr-title-lint-error
