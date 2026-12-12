@@ -1,12 +1,10 @@
 import {Box, Flex, Stack, Text} from '@sanity/ui'
 import {memo, type ReactNode, useCallback, useEffect, useMemo} from 'react'
+import {PatchEvent, type StringInputProps, useSchema} from 'sanity'
 import {
   FormFieldValidationStatus,
   ObjectInputMember,
-  PatchEvent,
-  type StringInputProps,
-  useSchema,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {getAvailableLinkTypeValues} from '../helpers/availableLinkTypes'
 import {resolveLinkInputMembers} from '../helpers/linkInputMembers'
@@ -14,6 +12,7 @@ import {
   filterOptionalLinkFieldMembers,
   resolveOptionalLinkFieldVisibility,
 } from '../helpers/optionalLinkFields'
+import {createPastedLinkPatches, getPastedHref} from '../helpers/pastedLink'
 import {resolveReferenceTargets} from '../helpers/referenceTargets'
 import {createLinkTypeChangePatches} from '../helpers/typeChangePatches'
 import {isCustomLink} from '../helpers/typeGuards'
@@ -88,6 +87,15 @@ export const LinkInput = memo(function LinkInput(props: LinkInputProps) {
     if (!nextType) return
     handleLinkTypeChange(nextType)
   }, [availableTypeValues, currentType, handleLinkTypeChange, linkField, typeField])
+
+  // Links pasted as HTML arrive as `{href}` with no type, so the URL would show up empty.
+  const pastedHref = getPastedHref(props.value)
+  const readOnly = props.readOnly
+  useEffect(() => {
+    if (!pastedHref || readOnly) return
+    const patches = createPastedLinkPatches(pastedHref, availableTypeValues)
+    if (patches) onChange(PatchEvent.from(patches))
+  }, [availableTypeValues, onChange, pastedHref, readOnly])
 
   const linkFieldValidation = linkField?.field.validation ?? []
   const linkFieldDescription = linkField?.field.schemaType.description

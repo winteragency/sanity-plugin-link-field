@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "sanity dev",
     "validate": "sanity schema validate",
-    "extract": "sanity schema extract",
+    "extract": "sanity schema extract --force",
     "typegen": "sanity typegen generate",
     "test": "npm run validate && npm run extract && npm run typegen && vitest run"
   },
@@ -15,8 +15,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-is": "^19.2.8",
-    "sanity": "^6.9.2",
-    "sanity-plugin-internationalized-array": "^5.3.0",
+    "sanity": "^7.0.0",
+    "sanity-plugin-internationalized-array": "^6.0.2",
     "sanity-plugin-link-field": "file:..",
     "styled-components": "^6.1"
   },

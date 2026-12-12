@@ -6,26 +6,27 @@ import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {of} from 'rxjs'
 import {DocumentPaneContext} from 'sanity/_singletons'
 import {
-  ChangeIndicatorsTracker,
   CopyPasteProvider,
+  FormBuilder,
+  type ObjectSchemaType,
+  type Path,
+  type PatchEvent,
+  type SanityDocument,
+  type Workspace,
+  type SingleWorkspace,
+} from 'sanity'
+import {PerspectiveProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  ChangeIndicatorsTracker,
   createPatchChannel,
   createWorkspaceFromConfig,
   defaultTheme,
   EMPTY_ARRAY,
-  FormBuilder,
   LocaleProvider,
-  PerspectiveProvider,
-  type ObjectSchemaType,
-  type Path,
-  type PatchEvent,
   ResourceCacheProvider,
-  type SanityDocument,
-  SourceProvider,
   useFormState,
-  type Workspace,
   WorkspaceProvider,
-  type SingleWorkspace,
-} from 'sanity'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 /**
  * Test-only helpers that render a document form using the real Sanity Studio
@@ -74,20 +75,18 @@ function TestProvider({workspace, children}: {workspace: Workspace; children: Re
         <LayerProvider>
           <PortalProvider>
             <WorkspaceProvider workspace={workspace}>
-              <SourceProvider source={workspace as never}>
-                <LocaleProvider>
-                  <ResourceCacheProvider>
-                    <PerspectiveProvider
-                      selectedPerspectiveName={undefined}
-                      excludedPerspectives={EMPTY_ARRAY}
-                    >
-                      <CopyPasteProvider>
-                        <ChangeIndicatorsTracker>{children}</ChangeIndicatorsTracker>
-                      </CopyPasteProvider>
-                    </PerspectiveProvider>
-                  </ResourceCacheProvider>
-                </LocaleProvider>
-              </SourceProvider>
+              <LocaleProvider>
+                <ResourceCacheProvider>
+                  <PerspectiveProvider
+                    selectedPerspectiveName={undefined}
+                    excludedPerspectives={EMPTY_ARRAY}
+                  >
+                    <CopyPasteProvider>
+                      <ChangeIndicatorsTracker>{children}</ChangeIndicatorsTracker>
+                    </CopyPasteProvider>
+                  </PerspectiveProvider>
+                </ResourceCacheProvider>
+              </LocaleProvider>
             </WorkspaceProvider>
           </PortalProvider>
         </LayerProvider>

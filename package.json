@@ -90,8 +90,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "rxjs": "^7.8.2",
-    "sanity": "^6.9.2",
-    "sanity-plugin-internationalized-array": "^5.3.0",
+    "sanity": "^7.0.0",
+    "sanity-plugin-internationalized-array": "^6.0.2",
     "semantic-release": "^25.0.5",
     "semantic-release-license": "^1.0.3",
     "styled-components": "^6.1",
@@ -102,7 +102,7 @@
   "peerDependencies": {
     "react": "^19",
     "react-dom": "^19",
-    "sanity": "^5 || ^6",
+    "sanity": "^6.28.0 || ^7",
     "styled-components": "^6"
   },
   "engines": {
