@@ -22,7 +22,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: marocchino/sticky-pull-request-comment@v2
+      - uses: marocchino/sticky-pull-request-comment@v4
         if: always() && github.event.pull_request.head.repo.full_name == github.repository && steps.lint_pr_title.outputs.error_message != null
         with:
           header: pr-title-lint-error
@@ -38,7 +38,7 @@ jobs:
             ```
 
       - if: github.event.pull_request.head.repo.full_name == github.repository && steps.lint_pr_title.outputs.error_message == null
-        uses: marocchino/sticky-pull-request-comment@v2
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pr-title-lint-error
           hide: true
